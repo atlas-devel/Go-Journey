@@ -17,13 +17,14 @@ func aboutHandler(w http.ResponseWriter, r *http.Request){
 
 func main(){
 	http.HandleFunc("/health",healthHandler)
-	http.HandleFunc("/",welcomeHandler)
+	http.HandleFunc("/me",welcomeHandler)
 	http.HandleFunc("/about",aboutHandler)
 	port:=":4100"
 
+	fmt.Printf("server is running on http://localhost%s",port)
+	
 	err:=http.ListenAndServe(port,nil)
 	if err!=nil{
 		fmt.Println("server error",err)
 	}
-	fmt.Printf("server is running on http:localhost%s",port)
 }
